@@ -36,13 +36,13 @@ body { background: #0a0e18; color: #fff; font-family: "Segoe UI", Roboto, "Helve
   display: -webkit-inline-box; display: inline-flex; -webkit-box-pack: center; justify-content: center; -webkit-box-align: center; align-items: center;
   box-shadow: 0 1vh 2.4vh rgba(0,0,0,.35); transition: transform .18s, box-shadow .18s; }
 .app:last-child { margin-right: 0; }
-.app svg { width: 56%; height: 56%; display: block; }
+.app svg { position: absolute; left: 0; right: 0; top: 0; bottom: 0; margin: auto; width: 54%; height: 54%; z-index: 1; }
 .app .nom { position: absolute; left: 50%; top: 11.4vh; transform: translateX(-50%); white-space: nowrap;
   font-size: 2vh; font-weight: 400; color: #fff; opacity: 0; transition: opacity .18s; text-shadow: 0 .2vh 1vh rgba(0,0,0,.6); }
 .app { border: .12vh solid rgba(255,255,255,.12); }
 .app::before { content: ''; position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-radius: inherit; pointer-events: none;
   background: linear-gradient(157deg, rgba(255,255,255,.32), rgba(255,255,255,.05) 46%, rgba(0,0,0,.12)); }
-.app svg, .app .mono, .app .nom { position: relative; z-index: 1; }
+.app .nom { z-index: 1; }
 .app .mono { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 1;
   display: -webkit-box; display: flex; -webkit-box-pack: center; justify-content: center; -webkit-box-align: center; align-items: center;
   line-height: 1; font-weight: 800; letter-spacing: -.04em; text-align: center; }
