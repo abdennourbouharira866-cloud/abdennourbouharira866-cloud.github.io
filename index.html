@@ -39,7 +39,12 @@ body { background: #0a0e18; color: #fff; font-family: "Segoe UI", Roboto, "Helve
 .app svg { width: 56%; height: 56%; display: block; }
 .app .nom { position: absolute; left: 50%; top: 11.4vh; transform: translateX(-50%); white-space: nowrap;
   font-size: 2vh; font-weight: 400; color: #fff; opacity: 0; transition: opacity .18s; text-shadow: 0 .2vh 1vh rgba(0,0,0,.6); }
-.app:focus { transform: translateY(-1.4vh) scale(1.12); box-shadow: 0 2vh 4vh rgba(0,0,0,.5), 0 0 0 .35vh rgba(255,255,255,.85); }
+.app { border: .12vh solid rgba(255,255,255,.12); }
+.app::before { content: ''; position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(157deg, rgba(255,255,255,.32), rgba(255,255,255,.05) 46%, rgba(0,0,0,.12)); }
+.app svg, .app .nom { position: relative; z-index: 1; }
+.app:focus { transform: translateY(-1.5vh) scale(1.13);
+  box-shadow: 0 2.6vh 5vh rgba(0,0,0,.55), 0 0 0 .32vh rgba(255,255,255,.95), 0 0 5.5vh .4vh var(--accent, rgba(255,255,255,.5)); }
 .app:focus .nom { opacity: 1; }
 #hint { position: absolute; right: 6vw; bottom: 6.6vh; font-size: 1.9vh; color: rgba(255,255,255,.45); letter-spacing: .15vh; }
 </style>
@@ -67,22 +72,23 @@ var SVG = {
   deezer: 'M18.81 4.16h5.19v3.3h-5.19zM18.81 8.38h5.19v3.3h-5.19zM18.81 12.59h5.19v3.3h-5.19zM12.54 12.59h5.19v3.3h-5.19zM6.27 12.59h5.19v3.3H6.27zM0 12.59h5.19v3.3H0zM6.27 8.38h5.19v3.3H6.27zM12.54 8.38h5.19v3.3h-5.19zM12.54 16.81h5.19v3.3h-5.19zM6.27 16.81h5.19v3.3H6.27zM0 16.81h5.19v3.3H0zM18.81 16.81h5.19v3.3h-5.19z',
   playstation: 'M8.984 2.596v17.547l3.915 1.261V6.688c0-.69.304-1.151.794-.991.636.18.76.814.76 1.505v5.875c2.441 1.193 4.362-.002 4.362-3.152 0-3.237-1.126-4.675-4.438-5.827-1.307-.448-3.728-1.186-5.39-1.502zm4.656 16.241l6.296-2.275c.715-.258.826-.625.246-.818-.586-.192-1.637-.139-2.357.123l-4.205 1.5V14.98l.24-.085s1.201-.42 2.913-.615c1.696-.18 3.785.03 5.437.661 1.848.601 2.04 1.472 1.576 2.072-.465.6-1.622 1.036-1.622 1.036l-8.544 3.107V18.86zM1.807 18.6c-1.9-.545-2.214-1.668-1.352-2.32.801-.586 2.16-1.052 2.16-1.052l5.615-2.013v2.313L4.205 17c-.705.271-.825.632-.239.826.586.195 1.637.15 2.343-.12L8.247 17v2.074c-.12.03-.256.044-.39.073-1.939.331-3.996.196-6.038-.479z'
 };
-// [fond, couleur, type('svg'|'txt'), donnée, nom, url]
+// [fond, couleur, type('svg'|'txt'), donnée, nom, url, accent(halo)]
 var APPS = [
-  ['#000000', '#e50914', 'svg', 'netflix', 'Netflix', 'https://www.netflix.com/'],
-  ['#ff0000', '#fff', 'svg', 'youtube', 'YouTube', 'https://www.youtube.com/tv'],
-  ['#1399ff', '#002a44', 'txt', 'prime', 'Prime Video', 'https://www.primevideo.com/'],
-  ['linear-gradient(135deg,#2a74ff,#0a3bb0)', '#fff', 'txt', 'f.tv', 'france.tv', 'https://www.france.tv/'],
-  ['#0b1f8f', '#fff', 'txt', 'TF1', 'TF1+', 'https://www.tf1.fr/'],
-  ['linear-gradient(135deg,#ff2d78,#b3004f)', '#fff', 'txt', 'M6', 'M6+', 'https://www.m6.fr/'],
-  ['#111', '#fff', 'txt', 'arte', 'Arte', 'https://www.arte.tv/fr/'],
-  ['#003791', '#fff', 'svg', 'playstation', 'PlayStation', 'https://www.playstation.com/']
+  ['linear-gradient(150deg,#1a1a1a,#000)', '#e50914', 'svg', 'netflix', 'Netflix', 'https://www.netflix.com/', '#e50914'],
+  ['linear-gradient(150deg,#ff4d4d,#e60000)', '#fff', 'svg', 'youtube', 'YouTube', 'https://www.youtube.com/tv', '#ff1a1a'],
+  ['linear-gradient(150deg,#3bb0ff,#0a84e0)', '#00243d', 'txt', 'prime', 'Prime Video', 'https://www.primevideo.com/', '#1399ff'],
+  ['linear-gradient(150deg,#3f8cff,#0a3bb0)', '#fff', 'txt', 'f.tv', 'france.tv', 'https://www.france.tv/', '#2a74ff'],
+  ['linear-gradient(150deg,#2a4bd8,#0a1870)', '#fff', 'txt', 'TF1', 'TF1+', 'https://www.tf1.fr/', '#2f56e6'],
+  ['linear-gradient(150deg,#ff4d93,#b3004f)', '#fff', 'txt', 'M6', 'M6+', 'https://www.m6.fr/', '#ff2d78'],
+  ['linear-gradient(150deg,#2a2a2a,#0a0a0a)', '#ff244a', 'txt', 'arte', 'Arte', 'https://www.arte.tv/fr/', '#f5002a'],
+  ['linear-gradient(150deg,#1b86e8,#003791)', '#fff', 'svg', 'playstation', 'PlayStation', 'https://www.playstation.com/', '#0b73e0']
 ];
 
 var box = document.getElementById('apps'), liens = [];
 for (var i = 0; i < APPS.length; i++) {
   var it = APPS[i], a = document.createElement('a');
   a.className = 'app'; a.href = it[5]; a.style.background = it[0];
+  a.style.setProperty('--accent', it[6] || 'rgba(255,255,255,.5)');
   if (it[2] === 'svg') a.innerHTML = '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="' + it[1] + '" d="' + SVG[it[3]] + '"/></svg>';
   else { var t = it[3], L = t.length; a.style.color = it[1];
     a.style.fontSize = (L <= 2 ? 4 : L <= 3 ? 3.3 : L <= 4 ? 2.7 : 2.3) + 'vh';
