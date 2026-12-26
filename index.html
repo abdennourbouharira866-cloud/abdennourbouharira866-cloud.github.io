@@ -42,7 +42,10 @@ body { background: #0a0e18; color: #fff; font-family: "Segoe UI", Roboto, "Helve
 .app { border: .12vh solid rgba(255,255,255,.12); }
 .app::before { content: ''; position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-radius: inherit; pointer-events: none;
   background: linear-gradient(157deg, rgba(255,255,255,.32), rgba(255,255,255,.05) 46%, rgba(0,0,0,.12)); }
-.app svg, .app .nom { position: relative; z-index: 1; }
+.app svg, .app .mono, .app .nom { position: relative; z-index: 1; }
+.app .mono { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 1;
+  display: -webkit-box; display: flex; -webkit-box-pack: center; justify-content: center; -webkit-box-align: center; align-items: center;
+  line-height: 1; font-weight: 800; letter-spacing: -.04em; text-align: center; }
 .app:focus { transform: translateY(-1.5vh) scale(1.13);
   box-shadow: 0 2.6vh 5vh rgba(0,0,0,.55), 0 0 0 .32vh rgba(255,255,255,.95), 0 0 5.5vh .4vh var(--accent, rgba(255,255,255,.5)); }
 .app:focus .nom { opacity: 1; }
@@ -90,10 +93,10 @@ for (var i = 0; i < APPS.length; i++) {
   a.className = 'app'; a.href = it[5]; a.style.background = it[0];
   a.style.setProperty('--accent', it[6] || 'rgba(255,255,255,.5)');
   if (it[2] === 'svg') a.innerHTML = '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="' + it[1] + '" d="' + SVG[it[3]] + '"/></svg>';
-  else { var t = it[3], L = t.length; a.style.color = it[1];
-    a.style.fontSize = (L <= 2 ? 4 : L <= 3 ? 3.3 : L <= 4 ? 2.7 : 2.3) + 'vh';
-    a.style.fontWeight = '800'; a.style.letterSpacing = '-.05em';
-    a.appendChild(document.createTextNode(t)); }
+  else { var t = it[3], L = t.length;
+    var sp = document.createElement('span'); sp.className = 'mono'; sp.style.color = it[1];
+    sp.style.fontSize = (L <= 2 ? 3.6 : L <= 3 ? 2.9 : L <= 4 ? 2.3 : 1.9) + 'vh';
+    sp.appendChild(document.createTextNode(t)); a.appendChild(sp); }
   var nom = document.createElement('span'); nom.className = 'nom'; nom.appendChild(document.createTextNode(it[4]));
   a.appendChild(nom); box.appendChild(a); liens.push(a);
 }
